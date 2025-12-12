@@ -17,7 +17,7 @@ func TestCreateBattery(t *testing.T) {
 	}
 }
 
-func TestGetHighestJoltage(t *testing.T) {
+func TestGetHighestJoltageOfTwoBatteries(t *testing.T) {
 	testCases := []struct {
 		input    string
 		expected int
@@ -32,7 +32,30 @@ func TestGetHighestJoltage(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.input, func(t *testing.T) {
 			battery := CreateBattery(tc.input)
-			highestJoltage := GetHighestJoltage(battery)
+			highestJoltage := GetHighestJoltage(battery, 2)
+			if highestJoltage != tc.expected {
+				t.Errorf("For %s (%s): expected %d, got %d", tc.input, tc.desc, tc.expected, highestJoltage)
+			}
+		})
+	}
+}
+
+func TestGetHighestJoltageOfTwelveBatteries(t *testing.T) {
+	testCases := []struct {
+		input    string
+		expected int
+		desc     string
+	}{
+		{"987654321111111", 987654321111, "first two batteries (9 and 8)"},
+		{"811111111111119", 811111111119, "batteries labeled 8 and 9"},
+		{"234234234234278", 434234234278, "last two batteries (7 and 8)"},
+		{"818181911112111", 888911112111, "largest joltage possible (9 and 2)"},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.input, func(t *testing.T) {
+			battery := CreateBattery(tc.input)
+			highestJoltage := GetHighestJoltage(battery, 12)
 			if highestJoltage != tc.expected {
 				t.Errorf("For %s (%s): expected %d, got %d", tc.input, tc.desc, tc.expected, highestJoltage)
 			}
