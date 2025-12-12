@@ -6,6 +6,7 @@ import (
 
 	"wilcodenbesten/adventofcode2025/day1"
 	"wilcodenbesten/adventofcode2025/day2"
+	"wilcodenbesten/adventofcode2025/day3"
 )
 
 func main() {
@@ -22,6 +23,8 @@ func main() {
 		day1.Run()
 	case "day2":
 		day2.Run()
+	case "day3":
+		day3.Run()
 	default:
 		fmt.Printf("Unknown command: %s\n", command)
 		fmt.Println("Available days: day1, day2, ...")
